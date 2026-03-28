@@ -1,0 +1,1128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CS Viva Q&A – Complete Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=IBM+Plex+Mono:wght@400;500&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --java: #e8533a;
+    --dbms: #3a8fe8;
+    --os: #3abf7e;
+    --cn: #c96be8;
+    --se: #e8b83a;
+    --bg: #0d0f14;
+    --surface: #14171f;
+    --card: #1c2030;
+    --border: #ffffff12;
+    --text: #e8ecf4;
+    --muted: #7a8099;
+    --radius: 12px;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    line-height: 1.65;
+  }
+
+  /* HEADER */
+  header {
+    background: linear-gradient(135deg, #0d0f14 0%, #1a1e2e 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 48px 24px 36px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: '';
+    position: absolute;
+    top: -60px; left: 50%; transform: translateX(-50%);
+    width: 600px; height: 300px;
+    background: radial-gradient(ellipse, #3a8fe820 0%, transparent 70%);
+    pointer-events: none;
+  }
+  header h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    font-weight: 800;
+    letter-spacing: -1px;
+    background: linear-gradient(90deg, var(--java), var(--dbms), var(--os), var(--cn), var(--se));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  header p {
+    color: var(--muted);
+    margin-top: 8px;
+    font-size: 1rem;
+    font-family: 'IBM Plex Mono', monospace;
+  }
+
+  /* NAV TABS */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: #0d0f14ee;
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 16px;
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .tab-btn {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.82rem;
+    font-weight: 700;
+    padding: 8px 18px;
+    border-radius: 999px;
+    border: 1.5px solid transparent;
+    background: var(--card);
+    color: var(--muted);
+    cursor: pointer;
+    transition: all 0.2s;
+    letter-spacing: 0.5px;
+  }
+  .tab-btn:hover { color: var(--text); border-color: var(--border); }
+  .tab-btn.active { color: #fff; }
+  .tab-btn[data-subject="java"].active { background: var(--java); border-color: var(--java); }
+  .tab-btn[data-subject="dbms"].active { background: var(--dbms); border-color: var(--dbms); }
+  .tab-btn[data-subject="os"].active   { background: var(--os);   border-color: var(--os);   }
+  .tab-btn[data-subject="cn"].active   { background: var(--cn);   border-color: var(--cn);   }
+  .tab-btn[data-subject="se"].active   { background: var(--se);   border-color: var(--se); color: #1a1200; }
+
+  /* SEARCH */
+  .search-wrap {
+    max-width: 560px;
+    margin: 28px auto 0;
+    padding: 0 16px;
+  }
+  .search-wrap input {
+    width: 100%;
+    background: var(--card);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius);
+    padding: 12px 18px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.95rem;
+    color: var(--text);
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .search-wrap input::placeholder { color: var(--muted); }
+  .search-wrap input:focus { border-color: #ffffff30; }
+
+  /* MAIN CONTENT */
+  main { max-width: 900px; margin: 0 auto; padding: 32px 16px 64px; }
+
+  .section { display: none; }
+  .section.active { display: block; }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 28px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+  }
+  .section-icon {
+    width: 48px; height: 48px;
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+    flex-shrink: 0;
+  }
+  .section-header h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.6rem;
+    font-weight: 800;
+  }
+  .section-header span {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.78rem;
+    color: var(--muted);
+  }
+
+  /* Q&A CARDS */
+  .qa-list { display: flex; flex-direction: column; gap: 12px; }
+
+  .qa-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    transition: border-color 0.2s;
+  }
+  .qa-card:hover { border-color: #ffffff20; }
+  .qa-card.hidden { display: none; }
+
+  .qa-question {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 16px 20px;
+    cursor: pointer;
+    user-select: none;
+  }
+  .qa-num {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.75rem;
+    font-weight: 500;
+    min-width: 28px;
+    height: 28px;
+    border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+    color: #fff;
+    opacity: 0.85;
+  }
+  .qa-q-text {
+    font-weight: 700;
+    font-size: 0.97rem;
+    flex: 1;
+    line-height: 1.5;
+  }
+  .qa-toggle {
+    font-size: 18px;
+    color: var(--muted);
+    transition: transform 0.25s;
+    margin-top: 2px;
+    flex-shrink: 0;
+  }
+  .qa-card.open .qa-toggle { transform: rotate(180deg); }
+
+  .qa-answer {
+    display: none;
+    padding: 0 20px 18px 62px;
+  }
+  .qa-card.open .qa-answer { display: block; }
+
+  .qa-answer p {
+    font-size: 0.93rem;
+    color: #c8cedf;
+    margin-bottom: 10px;
+  }
+  .qa-answer .example {
+    background: #0d0f14;
+    border-left: 3px solid currentColor;
+    border-radius: 0 8px 8px 0;
+    padding: 10px 14px;
+    margin-top: 10px;
+  }
+  .qa-answer .example-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.72rem;
+    font-weight: 500;
+    margin-bottom: 6px;
+    opacity: 0.7;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .qa-answer code {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.83rem;
+    color: #e2e8f0;
+    white-space: pre-wrap;
+    line-height: 1.7;
+  }
+  .qa-answer .simple {
+    font-style: italic;
+    color: var(--muted);
+    font-size: 0.88rem;
+  }
+
+  /* SUBJECT COLORS */
+  [data-subject="java"] .qa-num { background: var(--java); }
+  [data-subject="java"] .example { color: var(--java); }
+  [data-subject="dbms"] .qa-num { background: var(--dbms); }
+  [data-subject="dbms"] .example { color: var(--dbms); }
+  [data-subject="os"]   .qa-num { background: var(--os); }
+  [data-subject="os"]   .example { color: var(--os); }
+  [data-subject="cn"]   .qa-num { background: var(--cn); }
+  [data-subject="cn"]   .example { color: var(--cn); }
+  [data-subject="se"]   .qa-num { background: var(--se); color: #1a1200; }
+  [data-subject="se"]   .example { color: var(--se); }
+
+  /* STATS BAR */
+  .stats { display: flex; gap: 20px; flex-wrap: wrap; margin-bottom: 24px; }
+  .stat-pill {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.78rem;
+    color: var(--muted);
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 5px 14px;
+  }
+  .stat-pill b { color: var(--text); }
+
+  footer {
+    text-align: center;
+    padding: 24px;
+    color: var(--muted);
+    font-size: 0.82rem;
+    font-family: 'IBM Plex Mono', monospace;
+    border-top: 1px solid var(--border);
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>CS Viva Q&amp;A Guide</h1>
+  <p>150 Questions · Java · DBMS · OS · CN · Software Engineering</p>
+</header>
+
+<nav id="nav">
+  <button class="tab-btn active" data-subject="java">☕ Java</button>
+  <button class="tab-btn" data-subject="dbms">🗄️ DBMS</button>
+  <button class="tab-btn" data-subject="os">⚙️ OS</button>
+  <button class="tab-btn" data-subject="cn">🌐 CN</button>
+  <button class="tab-btn" data-subject="se">🛠️ Software Engg</button>
+</nav>
+
+<div class="search-wrap">
+  <input type="text" id="searchBox" placeholder="🔍  Search any question..." />
+</div>
+
+<main>
+
+<!-- ===================== JAVA ===================== -->
+<div class="section active" id="sec-java" data-subject="java">
+  <div class="section-header">
+    <div class="section-icon" style="background:#e8533a22">☕</div>
+    <div>
+      <h2 style="color:var(--java)">Java</h2>
+      <span>30 Viva Questions with Examples</span>
+    </div>
+  </div>
+  <div class="qa-list" data-subject="java">
+
+    <div class="qa-card" data-subject="java">
+      <div class="qa-question"><span class="qa-num">1</span><span class="qa-q-text">What is Java?</span><span class="qa-toggle">▾</span></div>
+      <div class="qa-answer">
+        <p>Java is a <b>high-level, object-oriented programming language</b> developed by Sun Microsystems in 1995. It follows the principle <em>"Write Once, Run Anywhere"</em> — meaning code written in Java can run on any device that has a JVM.</p>
+        <div class="example"><div class="example-label">Example</div><code>public class Hello {
+  public static void main(String[] args) {
+    System.out.println("Hello, World!");
+  }
+}</code></div>
+      </div>
+    </div>
+
+    <div class="qa-card" data-subject="java">
+      <div class="qa-question"><span class="qa-num">2</span><span class="qa-q-text">What are features of Java?</span><span class="qa-toggle">▾</span></div>
+      <div class="qa-answer">
+        <p>Key features of Java: <b>Simple</b> (easy syntax), <b>Object-Oriented</b>, <b>Platform Independent</b> (runs on any OS), <b>Secure</b>, <b>Robust</b> (strong memory management), <b>Multithreaded</b>, <b>Portable</b>, and <b>High Performance</b>.</p>
+        <div class="example"><div class="example-label">Simple Analogy</div><code>Java is like a universal adapter plug —
+you write code once, plug it anywhere (Windows, Mac, Linux).</code></div>
+      </div>
+    </div>
+
+    <div class="qa-card" data-subject="java">
+      <div class="qa-question"><span class="qa-num">3</span><span class="qa-q-text">What is JVM, JRE, JDK?</span><span class="qa-toggle">▾</span></div>
+      <div class="qa-answer">
+        <p><b>JVM</b> (Java Virtual Machine) – runs the bytecode on any machine.<br>
+        <b>JRE</b> (Java Runtime Environment) – JVM + libraries needed to run Java programs.<br>
+        <b>JDK</b> (Java Development Kit) – JRE + compiler + tools to write and compile Java programs.</p>
+        <div class="example"><div class="example-label">Analogy</div><code>JDK = Kitchen (you cook here)
+JRE = Restaurant (you eat here)
+JVM = Microwave (actually heats the food)</code></div>
+      </div>
+    </div>
+
+    <div class="qa-card" data-subject="java">
+      <div class="qa-question"><span class="qa-num">4</span><span class="qa-q-text">What is platform independence?</span><span class="qa-toggle">▾</span></div>
+      <div class="qa-answer">
+        <p>Java code is compiled into <b>bytecode</b> (not machine code). This bytecode can run on any OS that has a JVM installed — making Java platform independent.</p>
+        <div class="example"><div class="example-label">Flow</div><code>Java Code → Compiler → Bytecode (.class) → JVM → Output
+(Same .class file runs on Windows, Mac, Linux)</code></div>
+      </div>
+    </div>
+
+    <div class="qa-card" data-subject="java">
+      <div class="qa-question"><span class="qa-num">5</span><span class="qa-q-text">What is OOP?</span><span class="qa-toggle">▾</span></div>
+      <div class="qa-answer">
+        <p><b>OOP</b> (Object-Oriented Programming) is a programming style that organizes code around <b>objects</b> (real-world entities) rather than functions. It makes code reusable, modular, and easy to maintain.</p>
+        <div class="example"><div class="example-label">Example</div><code>Real world: "Car" is an object.
+It has properties (color, speed) and behaviors (drive, brake).</code></div>
+      </div>
+    </div>
+
+    <div class="qa-card" data-subject="java">
+      <div class="qa-question"><span class="qa-num">6</span><span class="qa-q-text">What are OOP principles?</span><span class="qa-toggle">▾</span></div>
+      <div class="qa-answer">
+        <p>The 4 main OOP principles are:<br>
+        1. <b>Encapsulation</b> – hiding data<br>
+        2. <b>Inheritance</b> – child class gets parent's properties<br>
+        3. <b>Polymorphism</b> – one name, many forms<br>
+        4. <b>Abstraction</b> – showing only essential details</p>
+        <div class="example"><div class="example-label">Memory Trick</div><code>AIPE: Abstraction, Inheritance, Polymorphism, Encapsulation</code></div>
+      </div>
+    </div>
+
+    <div class="qa-card" data-subject="java">
+      <div class="qa-question"><span class="qa-num">7</span><span class="qa-q-text">What is a class and object?</span><span class="qa-toggle">▾</span></div>
+      <div class="qa-answer">
+        <p><b>Class</b> is a blueprint/template. <b>Object</b> is a real instance created from that blueprint.</p>
+        <div class="example"><div class="example-label">Example</div><code>class Car {           // Blueprint (Class)
+  String color;
+  void drive() { }
+}
+Car myCar = new Car(); // Object (real thing)</code></div>
+      </div>
+    </div>
+
+    <div class="qa-card" data-subject="java">
+      <div class="qa-question"><span class="qa-num">8</span><span class="qa-q-text">What is inheritance?</span><span class="qa-toggle">▾</span></div>
+      <div class="qa-answer">
+        <p>Inheritance allows a <b>child class</b> to acquire properties and methods of a <b>parent class</b>. It promotes code reuse. Keyword used: <code>extends</code>.</p>
+        <div class="example"><div class="example-label">Example</div><code>class Animal { void eat() { } }
+
+class Dog extends Animal {  // Dog inherits eat()
+  void bark() { }
+}</code></div>
+      </div>
+    </div>
+
+    <div class="qa-card" data-subject="java">
+      <div class="qa-question"><span class="qa-num">9</span><span class="qa-q-text">What is polymorphism?</span><span class="qa-toggle">▾</span></div>
+      <div class="qa-answer">
+        <p>Polymorphism means <b>"one name, many forms"</b>. Same method name behaves differently in different contexts. Two types: <b>Compile-time</b> (method overloading) and <b>Runtime</b> (method overriding).</p>
+        <div class="example"><div class="example-label">Example</div><code>// Same method name, different parameters
+int add(int a, int b) { return a+b; }
+double add(double a, double b) { return a+b; }</code></div>
+      </div>
+    </div>
+
+    <div class="qa-card" data-subject="java">
+      <div class="qa-question"><span class="qa-num">10</span><span class="qa-q-text">What is encapsulation?</span><span class="qa-toggle">▾</span></div>
+      <div class="qa-answer">
+        <p>Encapsulation means <b>wrapping data (variables) and methods together</b> and restricting direct access. We use <b>private</b> variables and <b>public</b> getters/setters.</p>
+        <div class="example"><div class="example-label">Example</div><code>class Student {
+  private int age;              // hidden
+  public int getAge() { return age; }  // controlled access
+  public void setAge(int a) { age = a; }
+}</code></div>
+      </div>
+    </div>
+
+    <div class="qa-card" data-subject="java">
+      <div class="qa-question"><span class="qa-num">11</span><span class="qa-q-text">What is abstraction?</span><span class="qa-toggle">▾</span></div>
+      <div class="qa-answer">
+        <p>Abstraction means <b>showing only important details and hiding complex logic</b>. We achieve it using <b>abstract classes</b> or <b>interfaces</b>.</p>
+        <div class="example"><div class="example-label">Real World</div><code>ATM Machine: You see "Withdraw Money" button.
+You don't see the internal bank logic — that's abstraction.</code></div>
+      </div>
+    </div>
+
+    <div class="qa-card" data-subject="java">
+      <div class="qa-question"><span class="qa-num">12</span><span class="qa-q-text">What is constructor?</span><span class="qa-toggle">▾</span></div>
+      <div class="qa-answer">
+        <p>A constructor is a <b>special method</b> that is called automatically when an object is created. It initializes the object. It has <b>same name as class</b> and <b>no return type</b>.</p>
+        <div class="example"><div class="example-label">Example</div><code>class Car {
+  Car() {                      // Constructor
+    System.out.println("Car created!");
+  }
+}
+Car c = new Car(); // prints "Car created!"</code></div>
+      </div>
+    </div>
+
+    <div class="qa-card" data-subject="java">
+      <div class="qa-question"><span class="qa-num">13</span><span class="qa-q-text">Types of constructors?</span><span class="qa-toggle">▾</span></div>
+      <div class="qa-answer">
+        <p>Three types:<br>
+        1. <b>Default Constructor</b> – no parameters, added by compiler<br>
+        2. <b>No-arg Constructor</b> – defined by user, no parameters<br>
+        3. <b>Parameterized Constructor</b> – accepts parameters to initialize values</p>
+        <div class="example"><div class="example-label">Example</div><code>Car() { }                        // No-arg
+Car(String color) { this.color = color; } // Parameterized</code></div>
+      </div>
+    </div>
+
+    <div class="qa-card" data-subject="java">
+      <div class="qa-question"><span class="qa-num">14</span><span class="qa-q-text">What is method overloading?</span><span class="qa-toggle">▾</span></div>
+      <div class="qa-answer">
+        <p>Method overloading is defining <b>multiple methods with the same name</b> but different parameters (number, type, or order). It's compile-time polymorphism.</p>
+        <div class="example"><div class="example-label">Example</div><code>void print(int x) { }
+void print(String s) { }
+void print(int x, int y) { }</code></div>
+      </div>
+    </div>
+
+    <div class="qa-card" data-subject="java">
+      <div class="qa-question"><span class="qa-num">15</span><span class="qa-q-text">What is method overriding?</span><span class="qa-toggle">▾</span></div>
+      <div class="qa-answer">
+        <p>Method overriding is when a <b>child class redefines a method of the parent class</b> with same name and parameters. It's runtime polymorphism.</p>
+        <div class="example"><div class="example-label">Example</div><code>class Animal { void sound() { System.out.println("..."); } }
+
+class Dog extends Animal {
+  void sound() { System.out.println("Woof!"); } // Overriding
+}</code></div>
+      </div>
+    </div>
+
+    <div class="qa-card" data-subject="java">
+      <div class="qa-question"><span class="qa-num">16</span><span class="qa-q-text">What is `this` keyword?</span><span class="qa-toggle">▾</span></div>
+      <div class="qa-answer">
+        <p><code>this</code> refers to the <b>current object</b> of the class. It is used to differentiate between class variables and method parameters with the same name.</p>
+        <div class="example"><div class="example-label">Example</div><code>class Car {
+  String color;
+  Car(String color) {
+    this.color = color; // 'this.color' = class variable
+  }
+}</code></div>
+      </div>
+    </div>
+
+    <div class="qa-card" data-subject="java">
+      <div class="qa-question"><span class="qa-num">17</span><span class="qa-q-text">What is `super` keyword?</span><span class="qa-toggle">▾</span></div>
+      <div class="qa-answer">
+        <p><code>super</code> refers to the <b>parent class</b>. It is used to call parent class methods, constructors, or variables from the child class.</p>
+        <div class="example"><div class="example-label">Example</div><code>class Animal { String name = "Animal"; }
+class Dog extends Animal {
+  void show() {
+    System.out.println(super.name); // prints "Animal"
+  }
+}</code></div>
+      </div>
+    </div>
+
+    <div class="qa-card" data-subject="java">
+      <div class="qa-question"><span class="qa-num">18</span><span class="qa-q-text">What is static keyword?</span><span class="qa-toggle">▾</span></div>
+      <div class="qa-answer">
+        <p><code>static</code> means the member belongs to the <b>class, not to any object</b>. Static variables and methods can be accessed without creating an object.</p>
+        <div class="example"><div class="example-label">Example</div><code>class Counter {
+  static int count = 0; // shared by all objects
+  Counter() { count++; }
+}
+// Counter.count → accessible without object</code></div>
+      </div>
+    </div>
+
+    <div class="qa-card" data-subject="java">
+      <div class="qa-question"><span class="qa-num">19</span><span class="qa-q-text">What is final keyword?</span><span class="qa-toggle">▾</span></div>
+      <div class="qa-answer">
+        <p><code>final</code> is used to restrict modification:<br>
+        · <b>final variable</b> = constant (can't change value)<br>
+        · <b>final method</b> = can't be overridden<br>
+        · <b>final class</b> = can't be inherited</p>
+        <div class="example"><div class="example-label">Example</div><code>final int MAX = 100;  // MAX = 200; → Error!
+final class String { } // Can't extend String</code></div>
+      </div>
+    </div>
+
+    <div class="qa-card" data-subject="java">
+      <div class="qa-question"><span class="qa-num">20</span><span class="qa-q-text">What is exception handling?</span><span class="qa-toggle">▾</span></div>
+      <div class="qa-answer">
+        <p>Exception handling is a mechanism to <b>handle runtime errors</b> gracefully without crashing the program. Keywords: <code>try</code>, <code>catch</code>, <code>finally</code>, <code>throw</code>, <code>throws</code>.</p>
+        <div class="example"><div class="example-label">Example</div><code>try {
+  int x = 10 / 0;      // might crash
+} catch (ArithmeticException e) {
+  System.out.println("Can't divide by zero!");
+}</code></div>
+      </div>
+    </div>
+
+    <div class="qa-card" data-subject="java">
+      <div class="qa-question"><span class="qa-num">21</span><span class="qa-q-text">Types of exceptions?</span><span class="qa-toggle">▾</span></div>
+      <div class="qa-answer">
+        <p>Two types:<br>
+        1. <b>Checked Exception</b> – detected at compile time (e.g., IOException, SQLException)<br>
+        2. <b>Unchecked Exception</b> – occurs at runtime (e.g., NullPointerException, ArrayIndexOutOfBoundsException)</p>
+        <div class="example"><div class="example-label">Example</div><code>// Checked: must handle with try-catch or throws
+// Unchecked: programming bugs, not mandatory to handle</code></div>
+      </div>
+    </div>
+
+    <div class="qa-card" data-subject="java">
+      <div class="qa-question"><span class="qa-num">22</span><span class="qa-q-text">What is try-catch-finally?</span><span class="qa-toggle">▾</span></div>
+      <div class="qa-answer">
+        <p><b>try</b> – contains risky code. <b>catch</b> – handles the exception. <b>finally</b> – always executes (with or without exception), used for cleanup.</p>
+        <div class="example"><div class="example-label">Example</div><code>try { // risky code
+} catch (Exception e) { // handle error
+} finally { // always runs (close file, DB, etc.)
+}</code></div>
+      </div>
+    </div>
+
+    <div class="qa-card" data-subject="java">
+      <div class="qa-question"><span class="qa-num">23</span><span class="qa-q-text">What is multithreading?</span><span class="qa-toggle">▾</span></div>
+      <div class="qa-answer">
+        <p>Multithreading means executing <b>multiple threads simultaneously</b> to utilize CPU efficiently. A thread is a lightweight sub-process.</p>
+        <div class="example"><div class="example-label">Example</div><code>// Music player: one thread plays music,
+// another downloads songs — both at same time.
+class MyThread extends Thread {
+  public void run() { System.out.println("Running!"); }
+}</code></div>
+      </div>
+    </div>
+
+    <div class="qa-card" data-subject="java">
+      <div class="qa-question"><span class="qa-num">24</span><span class="qa-q-text">What is thread lifecycle?</span><span class="qa-toggle">▾</span></div>
+      <div class="qa-answer">
+        <p>A thread goes through 5 states:<br>
+        <b>New → Runnable → Running → Blocked/Waiting → Terminated</b></p>
+        <div class="example"><div class="example-label">Analogy</div><code>New = Thread object created
+Runnable = start() called, waiting for CPU
+Running = CPU executing it
+Blocked = waiting for a resource
+Terminated = run() method finished</code></div>
+      </div>
+    </div>
+
+    <div class="qa-card" data-subject="java">
+      <div class="qa-question"><span class="qa-num">25</span><span class="qa-q-text">What is synchronization?</span><span class="qa-toggle">▾</span></div>
+      <div class="qa-answer">
+        <p>Synchronization ensures that <b>only one thread accesses a shared resource at a time</b>, preventing data corruption. We use <code>synchronized</code> keyword.</p>
+        <div class="example"><div class="example-label">Example</div><code>synchronized void deposit(int amount) {
+  balance += amount; // only one thread at a time
+}</code></div>
+      </div>
+    </div>
+
+    <div class="qa-card" data-subject="java">
+      <div class="qa-question"><span class="qa-num">26</span><span class="qa-q-text">What is String vs StringBuilder?</span><span class="qa-toggle">▾</span></div>
+      <div class="qa-answer">
+        <p><b>String</b> is <em>immutable</em> – once created, value can't change (new object created on every change). <b>StringBuilder</b> is <em>mutable</em> – can modify without creating new objects, so it's faster for string manipulation.</p>
+        <div class="example"><div class="example-label">Example</div><code>String s = "Hello";
+s = s + " World"; // New object created → slow
+
+StringBuilder sb = new StringBuilder("Hello");
+sb.append(" World"); // Same object modified → fast</code></div>
+      </div>
+    </div>
+
+    <div class="qa-card" data-subject="java">
+      <div class="qa-question"><span class="qa-num">27</span><span class="qa-q-text">What is collection framework?</span><span class="qa-toggle">▾</span></div>
+      <div class="qa-answer">
+        <p>Collection framework is a set of <b>ready-made classes and interfaces</b> to store and manipulate groups of objects. Main interfaces: List, Set, Queue, Map.</p>
+        <div class="example"><div class="example-label">Common Classes</div><code>ArrayList, LinkedList → List
+HashSet, TreeSet     → Set
+HashMap, TreeMap     → Map</code></div>
+      </div>
+    </div>
+
+    <div class="qa-card" data-subject="java">
+      <div class="qa-question"><span class="qa-num">28</span><span class="qa-q-text">List vs Set vs Map?</span><span class="qa-toggle">▾</span></div>
+      <div class="qa-answer">
+        <p><b>List</b> – ordered, allows duplicates (e.g., ArrayList)<br>
+        <b>Set</b> – unordered, no duplicates (e.g., HashSet)<br>
+        <b>Map</b> – stores key-value pairs, keys are unique (e.g., HashMap)</p>
+        <div class="example"><div class="example-label">Analogy</div><code>List  = Shopping list (can repeat items)
+Set   = Bag of unique coins
+Map   = Dictionary (word → meaning)</code></div>
+      </div>
+    </div>
+
+    <div class="qa-card" data-subject="java">
+      <div class="qa-question"><span class="qa-num">29</span><span class="qa-q-text">What is interface?</span><span class="qa-toggle">▾</span></div>
+      <div class="qa-answer">
+        <p>An interface is a <b>blueprint of a class</b> that contains only abstract methods (by default). A class implements an interface using <code>implements</code> keyword. It achieves 100% abstraction.</p>
+        <div class="example"><div class="example-label">Example</div><code>interface Animal {
+  void sound();          // abstract method
+}
+class Dog implements Animal {
+  public void sound() { System.out.println("Woof"); }
+}</code></div>
+      </div>
+    </div>
+
+    <div class="qa-card" data-subject="java">
+      <div class="qa-question"><span class="qa-num">30</span><span class="qa-q-text">Abstract class vs interface?</span><span class="qa-toggle">▾</span></div>
+      <div class="qa-answer">
+        <p><b>Abstract class</b>: can have abstract + concrete methods, supports constructors, single inheritance.<br>
+        <b>Interface</b>: only abstract methods (before Java 8), no constructors, supports multiple inheritance.</p>
+        <div class="example"><div class="example-label">Key Difference</div><code>Abstract class → "is-a" relationship
+Interface      → "can-do" relationship
+(A Dog IS an Animal; A Dog CAN swim)</code></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ===================== DBMS ===================== -->
+<div class="section" id="sec-dbms" data-subject="dbms">
+  <div class="section-header">
+    <div class="section-icon" style="background:#3a8fe822">🗄️</div>
+    <div><h2 style="color:var(--dbms)">DBMS</h2><span>30 Viva Questions with Examples</span></div>
+  </div>
+  <div class="qa-list" data-subject="dbms">
+
+    <div class="qa-card" data-subject="dbms"><div class="qa-question"><span class="qa-num">1</span><span class="qa-q-text">What is DBMS?</span><span class="qa-toggle">▾</span></div><div class="qa-answer"><p>DBMS (Database Management System) is software that helps <b>store, retrieve, and manage data</b> in a structured way. Examples: MySQL, Oracle, PostgreSQL.</p><div class="example"><div class="example-label">Analogy</div><code>DBMS is like a librarian who organizes books
+(data) so you can find them easily.</code></div></div></div>
+
+    <div class="qa-card" data-subject="dbms"><div class="qa-question"><span class="qa-num">2</span><span class="qa-q-text">What is database?</span><span class="qa-toggle">▾</span></div><div class="qa-answer"><p>A database is an <b>organized collection of related data</b> stored and accessed electronically. Example: A school database stores student names, marks, and attendance.</p><div class="example"><div class="example-label">Example</div><code>Tables: Students, Courses, Marks
+All related data stored together = Database</code></div></div></div>
+
+    <div class="qa-card" data-subject="dbms"><div class="qa-question"><span class="qa-num">3</span><span class="qa-q-text">What is RDBMS?</span><span class="qa-toggle">▾</span></div><div class="qa-answer"><p>RDBMS (Relational DBMS) stores data in <b>tables with rows and columns</b> and supports relationships between tables. Based on E.F. Codd's relational model. Examples: MySQL, Oracle.</p><div class="example"><div class="example-label">Example</div><code>Student Table:    Course Table:
+ID | Name         ID | CourseName
+1  | Ravi         1  | Java</code></div></div></div>
+
+    <div class="qa-card" data-subject="dbms"><div class="qa-question"><span class="qa-num">4</span><span class="qa-q-text">What is table?</span><span class="qa-toggle">▾</span></div><div class="qa-answer"><p>A table is a <b>collection of data in rows and columns</b>. Each row is a record, each column is a field/attribute.</p><div class="example"><div class="example-label">Example</div><code>ID | Name  | Age
+1  | Ravi  | 20
+2  | Priya | 22</code></div></div></div>
+
+    <div class="qa-card" data-subject="dbms"><div class="qa-question"><span class="qa-num">5</span><span class="qa-q-text">What is primary key?</span><span class="qa-toggle">▾</span></div><div class="qa-answer"><p>A primary key is a column (or set of columns) that <b>uniquely identifies each row</b> in a table. It cannot be NULL and must be unique.</p><div class="example"><div class="example-label">Example</div><code>Student Table: ID is the primary key
+ID=1 → Ravi (unique, never null)</code></div></div></div>
+
+    <div class="qa-card" data-subject="dbms"><div class="qa-question"><span class="qa-num">6</span><span class="qa-q-text">What is foreign key?</span><span class="qa-toggle">▾</span></div><div class="qa-answer"><p>A foreign key is a column in one table that <b>refers to the primary key of another table</b>. It creates a relationship between tables.</p><div class="example"><div class="example-label">Example</div><code>Orders table has CustomerID (foreign key)
+→ references ID in Customers table</code></div></div></div>
+
+    <div class="qa-card" data-subject="dbms"><div class="qa-question"><span class="qa-num">7</span><span class="qa-q-text">What is candidate key?</span><span class="qa-toggle">▾</span></div><div class="qa-answer"><p>A candidate key is any column (or set) that <b>can qualify as a primary key</b> — it is unique and not null. One among them is chosen as primary key, others become alternate keys.</p><div class="example"><div class="example-label">Example</div><code>Student: RollNo, Email (both are unique)
+Both are candidate keys → RollNo chosen as primary key</code></div></div></div>
+
+    <div class="qa-card" data-subject="dbms"><div class="qa-question"><span class="qa-num">8</span><span class="qa-q-text">What is normalization?</span><span class="qa-toggle">▾</span></div><div class="qa-answer"><p>Normalization is the process of <b>organizing data in a database to reduce redundancy</b> (duplicate data) and improve data integrity.</p><div class="example"><div class="example-label">Example</div><code>Before: Student name repeated in every course row
+After normalization: Name stored once in Students table</code></div></div></div>
+
+    <div class="qa-card" data-subject="dbms"><div class="qa-question"><span class="qa-num">9</span><span class="qa-q-text">Types of normalization?</span><span class="qa-toggle">▾</span></div><div class="qa-answer"><p><b>1NF</b> – Atomic values, no repeating groups<br><b>2NF</b> – 1NF + No partial dependency<br><b>3NF</b> – 2NF + No transitive dependency<br><b>BCNF</b> – Stronger version of 3NF</p><div class="example"><div class="example-label">Simple Rule</div><code>Each table should have one topic only.
+1NF→2NF→3NF = removing more and more redundancy</code></div></div></div>
+
+    <div class="qa-card" data-subject="dbms"><div class="qa-question"><span class="qa-num">10</span><span class="qa-q-text">What is denormalization?</span><span class="qa-toggle">▾</span></div><div class="qa-answer"><p>Denormalization is the opposite of normalization. It <b>adds redundancy intentionally</b> to improve read performance (fewer JOINs needed).</p><div class="example"><div class="example-label">Example</div><code>Instead of joining 3 tables, store all data
+in one big table → faster reads, but more storage used.</code></div></div></div>
+
+    <div class="qa-card" data-subject="dbms"><div class="qa-question"><span class="qa-num">11</span><span class="qa-q-text">What is SQL?</span><span class="qa-toggle">▾</span></div><div class="qa-answer"><p>SQL (Structured Query Language) is the standard language used to <b>communicate with relational databases</b> — to create, read, update, and delete data.</p><div class="example"><div class="example-label">Example</div><code>SELECT name FROM Students WHERE age > 18;</code></div></div></div>
+
+    <div class="qa-card" data-subject="dbms"><div class="qa-question"><span class="qa-num">12</span><span class="qa-q-text">Types of SQL commands?</span><span class="qa-toggle">▾</span></div><div class="qa-answer"><p><b>DDL</b> – Define structure (CREATE, DROP)<br><b>DML</b> – Manipulate data (INSERT, UPDATE, DELETE)<br><b>DQL</b> – Query data (SELECT)<br><b>DCL</b> – Control access (GRANT, REVOKE)<br><b>TCL</b> – Manage transactions (COMMIT, ROLLBACK)</p><div class="example"><div class="example-label">Memory Tip</div><code>D-D-D-D-T: DDL, DML, DQL, DCL, TCL</code></div></div></div>
+
+    <div class="qa-card" data-subject="dbms"><div class="qa-question"><span class="qa-num">13</span><span class="qa-q-text">What is DDL?</span><span class="qa-toggle">▾</span></div><div class="qa-answer"><p>DDL (Data Definition Language) deals with the <b>structure (schema) of the database</b>. Commands: CREATE, ALTER, DROP, TRUNCATE.</p><div class="example"><div class="example-label">Example</div><code>CREATE TABLE Students (ID INT, Name VARCHAR(50));
+ALTER TABLE Students ADD Age INT;
+DROP TABLE Students;</code></div></div></div>
+
+    <div class="qa-card" data-subject="dbms"><div class="qa-question"><span class="qa-num">14</span><span class="qa-q-text">What is DML?</span><span class="qa-toggle">▾</span></div><div class="qa-answer"><p>DML (Data Manipulation Language) deals with <b>data inside the tables</b>. Commands: INSERT, UPDATE, DELETE, SELECT.</p><div class="example"><div class="example-label">Example</div><code>INSERT INTO Students VALUES(1, 'Ravi');
+UPDATE Students SET Name='Ram' WHERE ID=1;
+DELETE FROM Students WHERE ID=1;</code></div></div></div>
+
+    <div class="qa-card" data-subject="dbms"><div class="qa-question"><span class="qa-num">15</span><span class="qa-q-text">What is DCL?</span><span class="qa-toggle">▾</span></div><div class="qa-answer"><p>DCL (Data Control Language) controls <b>access and permissions</b> to database objects. Commands: GRANT, REVOKE.</p><div class="example"><div class="example-label">Example</div><code>GRANT SELECT ON Students TO user1;
+REVOKE SELECT ON Students FROM user1;</code></div></div></div>
+
+    <div class="qa-card" data-subject="dbms"><div class="qa-question"><span class="qa-num">16</span><span class="qa-q-text">What is TCL?</span><span class="qa-toggle">▾</span></div><div class="qa-answer"><p>TCL (Transaction Control Language) manages <b>transactions in the database</b>. Commands: COMMIT, ROLLBACK, SAVEPOINT.</p><div class="example"><div class="example-label">Example</div><code>BEGIN;
+UPDATE Account SET balance = balance - 500 WHERE ID=1;
+COMMIT;   -- Save changes
+-- or ROLLBACK; -- Undo if error</code></div></div></div>
+
+    <div class="qa-card" data-subject="dbms"><div class="qa-question"><span class="qa-num">17</span><span class="qa-q-text">What is JOIN?</span><span class="qa-toggle">▾</span></div><div class="qa-answer"><p>JOIN is used to <b>combine rows from two or more tables</b> based on a related column between them.</p><div class="example"><div class="example-label">Example</div><code>SELECT S.name, C.courseName
+FROM Students S
+JOIN Courses C ON S.courseID = C.ID;</code></div></div></div>
+
+    <div class="qa-card" data-subject="dbms"><div class="qa-question"><span class="qa-num">18</span><span class="qa-q-text">Types of joins?</span><span class="qa-toggle">▾</span></div><div class="qa-answer"><p><b>INNER JOIN</b> – only matching rows from both tables<br><b>LEFT JOIN</b> – all rows from left + matching from right<br><b>RIGHT JOIN</b> – all rows from right + matching from left<br><b>FULL JOIN</b> – all rows from both tables</p><div class="example"><div class="example-label">Visual</div><code>INNER JOIN = ∩ (intersection)
+FULL JOIN  = ∪ (union)</code></div></div></div>
+
+    <div class="qa-card" data-subject="dbms"><div class="qa-question"><span class="qa-num">19</span><span class="qa-q-text">What is index?</span><span class="qa-toggle">▾</span></div><div class="qa-answer"><p>An index is a data structure that <b>speeds up retrieval of data</b> from a table. It works like the index at the back of a book.</p><div class="example"><div class="example-label">Example</div><code>CREATE INDEX idx_name ON Students(Name);
+-- Now searching by Name is much faster</code></div></div></div>
+
+    <div class="qa-card" data-subject="dbms"><div class="qa-question"><span class="qa-num">20</span><span class="qa-q-text">What is view?</span><span class="qa-toggle">▾</span></div><div class="qa-answer"><p>A view is a <b>virtual table</b> created by a SELECT query. It doesn't store data physically but shows data from other tables. Used for security and simplicity.</p><div class="example"><div class="example-label">Example</div><code>CREATE VIEW StudentView AS
+  SELECT Name, Age FROM Students WHERE Age > 18;</code></div></div></div>
+
+    <div class="qa-card" data-subject="dbms"><div class="qa-question"><span class="qa-num">21</span><span class="qa-q-text">What is stored procedure?</span><span class="qa-toggle">▾</span></div><div class="qa-answer"><p>A stored procedure is a <b>precompiled set of SQL statements</b> stored in the database. It can be called by name, accepts parameters, and runs faster.</p><div class="example"><div class="example-label">Example</div><code>CREATE PROCEDURE GetStudent(IN sid INT)
+BEGIN
+  SELECT * FROM Students WHERE ID = sid;
+END;</code></div></div></div>
+
+    <div class="qa-card" data-subject="dbms"><div class="qa-question"><span class="qa-num">22</span><span class="qa-q-text">What is trigger?</span><span class="qa-toggle">▾</span></div><div class="qa-answer"><p>A trigger is a <b>special procedure that runs automatically</b> when a specific event (INSERT, UPDATE, DELETE) occurs on a table.</p><div class="example"><div class="example-label">Example</div><code>CREATE TRIGGER after_insert
+AFTER INSERT ON Students
+FOR EACH ROW
+  INSERT INTO Log VALUES('New student added');</code></div></div></div>
+
+    <div class="qa-card" data-subject="dbms"><div class="qa-question"><span class="qa-num">23</span><span class="qa-q-text">What is transaction?</span><span class="qa-toggle">▾</span></div><div class="qa-answer"><p>A transaction is a <b>sequence of database operations treated as one unit</b>. Either all operations succeed (COMMIT) or all are undone (ROLLBACK).</p><div class="example"><div class="example-label">Example</div><code>Bank Transfer: Debit A → Credit B
+If Credit fails → Debit must also be undone = ROLLBACK</code></div></div></div>
+
+    <div class="qa-card" data-subject="dbms"><div class="qa-question"><span class="qa-num">24</span><span class="qa-q-text">What is ACID properties?</span><span class="qa-toggle">▾</span></div><div class="qa-answer"><p><b>A</b>tomicity – all or nothing<br><b>C</b>onsistency – data remains valid before and after<br><b>I</b>solation – transactions don't interfere with each other<br><b>D</b>urability – committed data is permanently saved</p><div class="example"><div class="example-label">Example</div><code>Bank transfer: Must complete fully (Atomicity),
+balance must remain correct (Consistency)</code></div></div></div>
+
+    <div class="qa-card" data-subject="dbms"><div class="qa-question"><span class="qa-num">25</span><span class="qa-q-text">What is concurrency control?</span><span class="qa-toggle">▾</span></div><div class="qa-answer"><p>Concurrency control manages <b>simultaneous access to the database</b> by multiple users to prevent data inconsistency.</p><div class="example"><div class="example-label">Example</div><code>Two people booking the last airline seat simultaneously.
+Concurrency control ensures only ONE gets it.</code></div></div></div>
+
+    <div class="qa-card" data-subject="dbms"><div class="qa-question"><span class="qa-num">26</span><span class="qa-q-text">What is deadlock?</span><span class="qa-toggle">▾</span></div><div class="qa-answer"><p>Deadlock is a situation where <b>two or more transactions wait for each other indefinitely</b> to release resources, causing a standstill.</p><div class="example"><div class="example-label">Example</div><code>T1 holds Table A, needs Table B
+T2 holds Table B, needs Table A
+→ Both wait forever = Deadlock</code></div></div></div>
+
+    <div class="qa-card" data-subject="dbms"><div class="qa-question"><span class="qa-num">27</span><span class="qa-q-text">What is locking?</span><span class="qa-toggle">▾</span></div><div class="qa-answer"><p>Locking is a mechanism to <b>prevent multiple transactions from accessing the same data simultaneously</b>. Types: Shared Lock (read) and Exclusive Lock (write).</p><div class="example"><div class="example-label">Example</div><code>Shared Lock: Multiple can read simultaneously
+Exclusive Lock: Only one can write at a time</code></div></div></div>
+
+    <div class="qa-card" data-subject="dbms"><div class="qa-question"><span class="qa-num">28</span><span class="qa-q-text">What is ER model?</span><span class="qa-toggle">▾</span></div><div class="qa-answer"><p>ER (Entity-Relationship) model is a <b>diagrammatic representation of the database design</b>. It shows entities, their attributes, and relationships.</p><div class="example"><div class="example-label">Components</div><code>Entity = Rectangle (e.g., Student)
+Attribute = Oval (e.g., Name, Age)
+Relationship = Diamond (e.g., Enrolls)</code></div></div></div>
+
+    <div class="qa-card" data-subject="dbms"><div class="qa-question"><span class="qa-num">29</span><span class="qa-q-text">What is schema?</span><span class="qa-toggle">▾</span></div><div class="qa-answer"><p>Schema is the <b>logical structure/blueprint of the database</b> — it defines tables, columns, data types, and constraints without containing actual data.</p><div class="example"><div class="example-label">Analogy</div><code>Schema = House blueprint (no furniture inside)
+Database = Actual house with furniture (data)</code></div></div></div>
+
+    <div class="qa-card" data-subject="dbms"><div class="qa-question"><span class="qa-num">30</span><span class="qa-q-text">Difference between DBMS and RDBMS?</span><span class="qa-toggle">▾</span></div><div class="qa-answer"><p><b>DBMS</b> stores data as files, no relationships enforced, less secure. Examples: XML, file system.<br><b>RDBMS</b> stores data in tables with relationships, enforces constraints, supports ACID. Examples: MySQL, Oracle.</p><div class="example"><div class="example-label">Key Diff</div><code>DBMS  → Data stored as files, no strict relations
+RDBMS → Tabular data with defined relationships</code></div></div></div>
+
+  </div>
+</div>
+
+<!-- ===================== OS ===================== -->
+<div class="section" id="sec-os" data-subject="os">
+  <div class="section-header">
+    <div class="section-icon" style="background:#3abf7e22">⚙️</div>
+    <div><h2 style="color:var(--os)">Operating System</h2><span>30 Viva Questions with Examples</span></div>
+  </div>
+  <div class="qa-list" data-subject="os">
+
+    <div class="qa-card" data-subject="os"><div class="qa-question"><span class="qa-num">1</span><span class="qa-q-text">What is OS?</span><span class="qa-toggle">▾</span></div><div class="qa-answer"><p>An Operating System is <b>system software that manages hardware and software resources</b> and provides services to programs. Examples: Windows, Linux, macOS.</p><div class="example"><div class="example-label">Analogy</div><code>OS is like a manager of a company.
+It manages all employees (programs) and resources (CPU, RAM).</code></div></div></div>
+
+    <div class="qa-card" data-subject="os"><div class="qa-question"><span class="qa-num">2</span><span class="qa-q-text">Functions of OS?</span><span class="qa-toggle">▾</span></div><div class="qa-answer"><p>Key functions: <b>Process Management</b>, <b>Memory Management</b>, <b>File System Management</b>, <b>Device Management</b>, <b>Security & Access Control</b>, <b>User Interface</b>.</p><div class="example"><div class="example-label">Example</div><code>When you open Chrome: OS allocates RAM,
+schedules CPU, manages file reads = all OS functions.</code></div></div></div>
+
+    <div class="qa-card" data-subject="os"><div class="qa-question"><span class="qa-num">3</span><span class="qa-q-text">Types of OS?</span><span class="qa-toggle">▾</span></div><div class="qa-answer"><p><b>Batch OS</b> – jobs processed in batches<br><b>Time-Sharing OS</b> – multiple users share CPU time<br><b>Real-Time OS</b> – immediate response (used in missiles, hospitals)<br><b>Distributed OS</b> – multiple computers work as one<br><b>Network OS</b> – manages network resources</p><div class="example"><div class="example-label">Examples</div><code>Windows/Linux = Time-sharing
+VxWorks = Real-Time OS</code></div></div></div>
+
+    <div class="qa-card" data-subject="os"><div class="qa-question"><span class="qa-num">4</span><span class="qa-q-text">What is process?</span><span class="qa-toggle">▾</span></div><div class="qa-answer"><p>A process is a <b>program in execution</b>. When you run a program, it becomes a process. It has its own memory space, resources, and state.</p><div class="example"><div class="example-label">Example</div><code>Chrome.exe = Program (on disk)
+Running Chrome = Process (in memory, using CPU)</code></div></div></div>
+
+    <div class="qa-card" data-subject="os"><div class="qa-question"><span class="qa-num">5</span><span class="qa-q-text">What is thread?</span><span class="qa-toggle">▾</span></div><div class="qa-answer"><p>A thread is a <b>lightweight unit of execution within a process</b>. Multiple threads in one process share the same memory but run independently.</p><div class="example"><div class="example-label">Example</div><code>Chrome (process) has threads:
+  - Thread 1: Renders webpage
+  - Thread 2: Downloads file
+  - Thread 3: Plays video</code></div></div></div>
+
+    <div class="qa-card" data-subject="os"><div class="qa-question"><span class="qa-num">6</span><span class="qa-q-text">Process vs Thread?</span><span class="qa-toggle">▾</span></div><div class="qa-answer"><p><b>Process</b>: independent, has own memory, heavyweight, slower to create.<br><b>Thread</b>: dependent on process, shares memory, lightweight, faster to create.</p><div class="example"><div class="example-label">Analogy</div><code>Process = A factory
+Thread  = Workers inside the factory sharing the same space</code></div></div></div>
+
+    <div class="qa-card" data-subject="os"><div class="qa-question"><span class="qa-num">7</span><span class="qa-q-text">What is process scheduling?</span><span class="qa-toggle">▾</span></div><div class="qa-answer"><p>Process scheduling is the method by which the OS <b>decides which process gets CPU time</b> and in what order.</p><div class="example"><div class="example-label">Analogy</div><code>Like a doctor deciding which patient to treat first
+based on urgency (priority scheduling).</code></div></div></div>
+
+    <div class="qa-card" data-subject="os"><div class="qa-question"><span class="qa-num">8</span><span class="qa-q-text">Types of scheduling algorithms?</span><span class="qa-toggle">▾</span></div><div class="qa-answer"><p><b>FCFS</b> – First Come First Served<br><b>SJF</b> – Shortest Job First<br><b>Round Robin</b> – each process gets equal time slice<br><b>Priority Scheduling</b> – highest priority runs first<br><b>MLFQ</b> – Multi-Level Feedback Queue</p><div class="example"><div class="example-label">Common One</div><code>Round Robin = Each person gets 2 mins to speak,
+then next person → fair and balanced.</code></div></div></div>
+
+    <div class="qa-card" data-subject="os"><div class="qa-question"><span class="qa-num">9</span><span class="qa-q-text">What is context switching?</span><span class="qa-toggle">▾</span></div><div class="qa-answer"><p>Context switching is saving the <b>state of a running process and loading the state of another</b> so the CPU can switch between processes.</p><div class="example"><div class="example-label">Analogy</div><code>Like putting a bookmark in a book,
+picking up another book, then coming back later.</code></div></div></div>
+
+    <div class="qa-card" data-subject="os"><div class="qa-question"><span class="qa-num">10</span><span class="qa-q-text">What is deadlock?</span><span class="qa-toggle">▾</span></div><div class="qa-answer"><p>Deadlock is a state where <b>two or more processes are stuck waiting for each other</b> to release resources, and none can proceed.</p><div class="example"><div class="example-label">Example</div><code>P1 holds Printer, wants Scanner
+P2 holds Scanner, wants Printer
+→ Both wait forever = Deadlock</code></div></div></div>
+
+    <div class="qa-card" data-subject="os"><div class="qa-question"><span class="qa-num">11</span><span class="qa-q-text">Conditions for deadlock?</span><span class="qa-toggle">▾</span></div><div class="qa-answer"><p>4 conditions (ALL must be true simultaneously):<br><b>1. Mutual Exclusion</b> – resource held by one at a time<br><b>2. Hold and Wait</b> – holding one, waiting for another<br><b>3. No Preemption</b> – resource can't be forcibly taken<br><b>4. Circular Wait</b> – P1→P2→P3→P1 cycle</p><div class="example"><div class="example-label">Trick</div><code>Remove ANY one condition → No deadlock!</code></div></div></div>
+
+    <div class="qa-card" data-subject="os"><div class="qa-question"><span class="qa-num">12</span><span class="qa-q-text">What is starvation?</span><span class="qa-toggle">▾</span></div><div class="qa-answer"><p>Starvation is a situation where a <b>process is waiting indefinitely</b> because higher-priority processes keep getting CPU time first.</p><div class="example"><div class="example-label">Example</div><code>In priority scheduling, a low-priority process
+might never get CPU if high-priority ones keep coming.</code></div></div></div>
+
+    <div class="qa-card" data-subject="os"><div class="qa-question"><span class="qa-num">13</span><span class="qa-q-text">What is paging?</span><span class="qa-toggle">▾</span></div><div class="qa-answer"><p>Paging is a memory management scheme that <b>divides memory into fixed-size blocks called pages</b>. Eliminates external fragmentation.</p><div class="example"><div class="example-label">Analogy</div><code>Like a notebook divided into equal pages.
+Each program gets some pages, not necessarily in order.</code></div></div></div>
+
+    <div class="qa-card" data-subject="os"><div class="qa-question"><span class="qa-num">14</span><span class="qa-q-text">What is segmentation?</span><span class="qa-toggle">▾</span></div><div class="qa-answer"><p>Segmentation divides memory into <b>variable-size segments</b> based on logical divisions of a program (code, data, stack). Segments have meaning, unlike pages.</p><div class="example"><div class="example-label">Analogy</div><code>A book divided by chapters (Code, Data, Stack)
+— each chapter has different size.</code></div></div></div>
+
+    <div class="qa-card" data-subject="os"><div class="qa-question"><span class="qa-num">15</span><span class="qa-q-text">What is virtual memory?</span><span class="qa-toggle">▾</span></div><div class="qa-answer"><p>Virtual memory is a technique that gives a process the <b>illusion of more RAM than physically available</b> by using disk space as extended RAM.</p><div class="example"><div class="example-label">Example</div><code>PC has 4GB RAM but can run programs needing 8GB
+→ Rest stored temporarily on hard disk (swap space)</code></div></div></div>
+
+    <div class="qa-card" data-subject="os"><div class="qa-question"><span class="qa-num">16</span><span class="qa-q-text">What is thrashing?</span><span class="qa-toggle">▾</span></div><div class="qa-answer"><p>Thrashing occurs when the OS spends <b>more time swapping pages in and out of memory than executing processes</b>, causing severe performance degradation.</p><div class="example"><div class="example-label">Example</div><code>Too many programs open → RAM full → 
+OS keeps swapping → Computer becomes very slow = Thrashing</code></div></div></div>
+
+    <div class="qa-card" data-subject="os"><div class="qa-question"><span class="qa-num">17</span><span class="qa-q-text">What is semaphore?</span><span class="qa-toggle">▾</span></div><div class="qa-answer"><p>A semaphore is a <b>synchronization variable</b> used to control access to shared resources. Two types: <b>Binary semaphore</b> (0 or 1) and <b>Counting semaphore</b>.</p><div class="example"><div class="example-label">Analogy</div><code>Like a traffic signal: Green (1) = proceed, Red (0) = wait.
+wait() and signal() are the operations.</code></div></div></div>
+
+    <div class="qa-card" data-subject="os"><div class="qa-question"><span class="qa-num">18</span><span class="qa-q-text">What is mutex?</span><span class="qa-toggle">▾</span></div><div class="qa-answer"><p>Mutex (Mutual Exclusion) is a <b>locking mechanism</b> to ensure only one thread accesses a critical section at a time. The thread that locks it must unlock it.</p><div class="example"><div class="example-label">Difference from Semaphore</div><code>Mutex = owned by one thread (like a key to a room)
+Semaphore = signaling tool, not necessarily owned</code></div></div></div>
+
+    <div class="qa-card" data-subject="os"><div class="qa-question"><span class="qa-num">19</span><span class="qa-q-text">What is critical section?</span><span class="qa-toggle">▾</span></div><div class="qa-answer"><p>Critical section is the <b>part of code where shared resources are accessed</b>. Only one process should execute in the critical section at a time.</p><div class="example"><div class="example-label">Example</div><code>balance = balance + 1000;  ← Critical Section
+(If two threads do this simultaneously, data corrupts)</code></div></div></div>
+
+    <div class="qa-card" data-subject="os"><div class="qa-question"><span class="qa-num">20</span><span class="qa-q-text">What is IPC?</span><span class="qa-toggle">▾</span></div><div class="qa-answer"><p>IPC (Inter-Process Communication) is the mechanism for <b>processes to communicate and share data</b> with each other.</p><div class="example"><div class="example-label">Example</div><code>When your browser (process) talks to OS to download file,
+that's inter-process communication.</code></div></div></div>
+
+    <div class="qa-card" data-subject="os"><div class="qa-question"><span class="qa-num">21</span><span class="qa-q-text">Types of IPC?</span><span class="qa-toggle">▾</span></div><div class="qa-answer"><p><b>Pipes</b> – one-way communication<br><b>Message Queues</b> – messages stored in queue<br><b>Shared Memory</b> – processes share a memory region<br><b>Sockets</b> – network-based communication<br><b>Signals</b> – notify a process of an event</p><div class="example"><div class="example-label">Fastest</div><code>Shared Memory = fastest IPC (no copying needed)</code></div></div></div>
+
+    <div class="qa-card" data-subject="os"><div class="qa-question"><span class="qa-num">22</span><span class="qa-q-text">What is file system?</span><span class="qa-toggle">▾</span></div><div class="qa-answer"><p>A file system is the method an OS uses to <b>store, organize, and retrieve files on a storage device</b>. Examples: FAT32, NTFS, ext4.</p><div class="example"><div class="example-label">Analogy</div><code>Like a filing cabinet with labeled folders —
+OS knows where to find each file.</code></div></div></div>
+
+    <div class="qa-card" data-subject="os"><div class="qa-question"><span class="qa-num">23</span><span class="qa-q-text">What is inode?</span><span class="qa-toggle">▾</span></div><div class="qa-answer"><p>An inode (index node) is a <b>data structure that stores metadata about a file</b> — file size, permissions, timestamps, and disk block locations — but NOT the filename.</p><div class="example"><div class="example-label">Example</div><code>File: "photo.jpg"
+inode stores: size=2MB, owner=ravi, blocks=[12,15,20]</code></div></div></div>
+
+    <div class="qa-card" data-subject="os"><div class="qa-question"><span class="qa-num">24</span><span class="qa-q-text">What is cache?</span><span class="qa-toggle">▾</span></div><div class="qa-answer"><p>Cache is a <b>small, fast memory</b> located close to the CPU that stores frequently used data to reduce access time from slower main memory.</p><div class="example"><div class="example-label">Hierarchy</div><code>Speed: Registers > Cache > RAM > Disk
+Cost:  Registers > Cache > RAM > Disk (expensive → cheap)</code></div></div></div>
+
+    <div class="qa-card" data-subject="os"><div class="qa-question"><span class="qa-num">25</span><span class="qa-q-text">What is system call?</span><span class="qa-toggle">▾</span></div><div class="qa-answer"><p>A system call is the way a <b>user program requests a service from the OS kernel</b>. Examples: open(), read(), write(), fork().</p><div class="example"><div class="example-label">Example</div><code>When your program opens a file:
+fopen() → triggers system call → OS opens file → returns handle</code></div></div></div>
+
+    <div class="qa-card" data-subject="os"><div class="qa-question"><span class="qa-num">26</span><span class="qa-q-text">What is kernel?</span><span class="qa-toggle">▾</span></div><div class="qa-answer"><p>Kernel is the <b>core of the OS</b> that directly interacts with hardware. It manages CPU, memory, devices, and processes. It runs in privileged mode.</p><div class="example"><div class="example-label">Analogy</div><code>OS = Government
+Kernel = The actual executive power running everything behind the scenes</code></div></div></div>
+
+    <div class="qa-card" data-subject="os"><div class="qa-question"><span class="qa-num">27</span><span class="qa-q-text">What is shell?</span><span class="qa-toggle">▾</span></div><div class="qa-answer"><p>Shell is a <b>program that provides an interface for users to interact with the OS</b>. It accepts commands and passes them to the kernel. Types: CLI (command line) and GUI.</p><div class="example"><div class="example-label">Example</div><code>Bash, Zsh = CLI shells (Linux)
+Windows Explorer = GUI shell</code></div></div></div>
+
+    <div class="qa-card" data-subject="os"><div class="qa-question"><span class="qa-num">28</span><span class="qa-q-text">What is booting?</span><span class="qa-toggle">▾</span></div><div class="qa-answer"><p>Booting is the process of <b>loading the OS into memory</b> when the computer is powered on. BIOS/UEFI starts the bootloader, which then loads the OS kernel.</p><div class="example"><div class="example-label">Steps</div><code>Power ON → BIOS → POST → Bootloader → OS Kernel → Login screen</code></div></div></div>
+
+    <div class="qa-card" data-subject="os"><div class="qa-question"><span class="qa-num">29</span><span class="qa-q-text">What is fragmentation?</span><span class="qa-toggle">▾</span></div><div class="qa-answer"><p>Fragmentation is <b>wasted memory space</b> that cannot be used effectively. Two types: internal and external.</p><div class="example"><div class="example-label">Example</div><code>Like gaps left in a parking lot after some cars leave —
+space exists but can't fit a bigger car.</code></div></div></div>
+
+    <div class="qa-card" data-subject="os"><div class="qa-question"><span class="qa-num">30</span><span class="qa-q-text">Internal vs external fragmentation?</span><span class="qa-toggle">▾</span></div><div class="qa-answer"><p><b>Internal fragmentation</b> – allocated memory is slightly larger than needed, so some space inside the block is wasted.<br><b>External fragmentation</b> – free memory exists but in non-contiguous pieces, too small to use.</p><div class="example"><div class="example-label">Example</div><code>Internal: Booked a 100-seat hall for 80 people (20 wasted inside)
+External: 3 separate 10-seat rooms, but need 1 room of 25 seats</code></div></div></div>
+
+  </div>
+</div>
+
+<!-- ===================== CN ===================== -->
+<div class="section" id="sec-cn" data-subject="cn">
+  <div class="section-header">
+    <div class="section-icon" style="background:#c96be822">🌐</div>
+    <div><h2 style="color:var(--cn)">Computer Networks</h2><span>30 Viva Questions with Examples</span></div>
+  </div>
+  <div class="qa-list" data-subject="cn">
+
+    <div class="qa-card" data-subject="cn"><div class="qa-question"><span class="qa-num">1</span><span class="qa-q-text">What is computer network?</span><span class="qa-toggle">▾</span></div><div class="qa-answer"><p>A computer network is a <b>group of computers connected together to share resources and communicate</b>. Example: the internet is the largest computer network.</p><div class="example"><div class="example-label">Example</div><code>Your home WiFi connects phone, laptop, TV together → Home network</code></div></div></div>
+
+    <div class="qa-card" data-subject="cn"><div class="qa-question"><span class="qa-num">2</span><span class="qa-q-text">Types of networks?</span><span class="qa-toggle">▾</span></div><div class="qa-answer"><p><b>LAN</b> – Local Area Network (office, home)<br><b>MAN</b> – Metropolitan Area Network (city)<br><b>WAN</b> – Wide Area Network (countries, Internet)<br><b>PAN</b> – Personal Area Network (Bluetooth devices)</p><div class="example"><div class="example-label">Size Order</div><code>PAN < LAN < MAN < WAN</code></div></div></div>
+
+    <div class="qa-card" data-subject="cn"><div class="qa-question"><span class="qa-num">3</span><span class="qa-q-text">What is OSI model?</span><span class="qa-toggle">▾</span></div><div class="qa-answer"><p>OSI (Open Systems Interconnection) model is a <b>conceptual framework with 7 layers</b> that describes how data travels from one computer to another over a network.</p><div class="example"><div class="example-label">Memory Trick</div><code>"Please Do Not Throw Sausage Pizza Away"
+Physical, Data Link, Network, Transport, Session, Presentation, Application</code></div></div></div>
+
+    <div class="qa-card" data-subject="cn"><div class="qa-question"><span class="qa-num">4</span><span class="qa-q-text">Layers of OSI model?</span><span class="qa-toggle">▾</span></div><div class="qa-answer"><p>7 layers (bottom to top):<br>1. <b>Physical</b> – cables, signals<br>2. <b>Data Link</b> – MAC address, frames<br>3. <b>Network</b> – IP address, routing<br>4. <b>Transport</b> – TCP/UDP, end-to-end delivery<br>5. <b>Session</b> – manage sessions<br>6. <b>Presentation</b> – encryption, compression<br>7. <b>Application</b> – HTTP, FTP, user interface</p><div class="example"><div class="example-label">Example</div><code>When you open google.com: Layer 7 (HTTP) → ... → Layer 1 (Cable)</code></div></div></div>
+
+    <div class="qa-card" data-subject="cn"><div class="qa-question"><span class="qa-num">5</span><span class="qa-q-text">What is TCP/IP model?</span><span class="qa-toggle">▾</span></div><div class="qa-answer"><p>TCP/IP model is a <b>simplified 4-layer networking model</b> used in real-world internet. Layers: Network Access, Internet, Transport, Application.</p><div class="example"><div class="example-label">Layers</div><code>4. Application  (HTTP, FTP, DNS)
+3. Transport    (TCP, UDP)
+2. Internet     (IP, ICMP)
+1. Network Access (Ethernet, WiFi)</code></div></div></div>
+
+    <div class="qa-card" data-subject="cn"><div class="qa-question"><span class="qa-num">6</span><span class="qa-q-text">OSI vs TCP/IP?</span><span class="qa-toggle">▾</span></div><div class="qa-answer"><p><b>OSI</b>: 7 layers, theoretical model, strict separation.<br><b>TCP/IP</b>: 4 layers, practical/real model used on the internet, merges some OSI layers.</p><div class="example"><div class="example-label">Key Difference</div><code>OSI = Blueprint (theory)
+TCP/IP = Actual construction (practice)</code></div></div></div>
+
+    <div class="qa-card" data-subject="cn"><div class="qa-question"><span class="qa-num">7</span><span class="qa-q-text">What is IP address?</span><span class="qa-toggle">▾</span></div><div class="qa-answer"><p>An IP address is a <b>unique numerical label assigned to each device</b> in a network to identify and locate it. Like a home address for computers.</p><div class="example"><div class="example-label">Example</div><code>IPv4: 192.168.1.1 (32-bit, 4 octets)
+IPv6: 2001:0db8::1 (128-bit, more addresses)</code></div></div></div>
+
+    <div class="qa-card" data-subject="cn"><div class="qa-question"><span class="qa-num">8</span><span class="qa-q-text">Types of IP address?</span><span class="qa-toggle">▾</span></div><div class="qa-answer"><p><b>Public IP</b> – unique globally, assigned by ISP<br><b>Private IP</b> – used within local network (192.168.x.x)<br><b>Static IP</b> – fixed, doesn't change<br><b>Dynamic IP</b> – changes every time you connect</p><div class="example"><div class="example-label">Example</div><code>Your router has a Public IP (internet)
+Your laptop has Private IP (home network)</code></div></div></div>
+
+    <div class="qa-card" data-subject="cn"><div class="qa-question"><span class="qa-num">9</span><span class="qa-q-text">What is MAC address?</span><span class="qa-toggle">▾</span></div><div class="qa-answer"><p>MAC (Media Access Control) address is a <b>unique hardware address</b> permanently assigned to a network interface card (NIC). It's 48-bit and works at Data Link layer.</p><div class="example"><div class="example-label">Example</div><code>MAC: 00:1A:2B:3C:4D:5E (like a device's permanent ID number)
+IP = house address; MAC = person's ID card</code></div></div></div>
+
+    <div class="qa-card" data-subject="cn"><div class="qa-question"><span class="qa-num">10</span><span class="qa-q-text">What is DNS?</span><span class="qa-toggle">▾</span></div><div class="qa-answer"><p>DNS (Domain Name System) <b>translates domain names to IP addresses</b>. Humans use names; computers use numbers.</p><div class="example"><div class="example-label">Example</div><code>You type: www.google.com
+DNS translates to: 142.250.195.110
+Then your browser connects to that IP</code></div></div></div>
+
+    <div class="qa-card" data-subject="cn"><div class="qa-question"><span class="qa-num">11</span><span class="qa-q-text">What is DHCP?</span><span class="qa-toggle">▾</span></div><div class="qa-answer"><p>DHCP (Dynamic Host Configuration Protocol) <b>automatically assigns IP addresses</b> to devices on a network so you don't have to configure them manually.</p><div class="example"><div class="example-label">Example</div><code>When you connect to WiFi: Router (DHCP server)
+automatically gives your phone an IP like 192.168.1.5</code></div></div></div>
+
+    <div class="qa-card" data-subject="cn"><div class="qa-question"><span class="qa-num">12</span><span class="qa-q-text">What is HTTP and HTTPS?</span><span class="qa-toggle">▾</span></div><div class="qa-answer"><p><b>HTTP</b> (HyperText Transfer Protocol) – protocol for transferring web pages. Data is <em>not encrypted</em>.<br><b>HTTPS</b> – HTTP + <b>SSL/TLS encryption</b>. Data is secure and encrypted.</p><div class="example"><div class="example-label">Example</div><code>http://example.com  → Unsecure (🔓)
+https://example.com → Secure   (🔒) ← Always prefer this</code></div></div></div>
+
+    <div class="qa-card" data-subject="cn"><div class="qa-question"><span class="qa-num">13</span><span class="qa-q-text">What is FTP?</span><span class="qa-toggle">▾</span></div><div class="qa-answer"><p>FTP (File Transfer Protocol) is a <b>standard protocol for transferring files</b> between a client and server over a network. Uses port 21.</p><div class="example"><div class="example-label">Example</div><code>Web developer uploads website files to server using FTP.
+FileZilla is a popular FTP client.</code></div></div></div>
+
+    <div class="qa-card" data-subject="cn"><div class="qa-question"><span class="qa-num">14</span><span class="qa-q-text">What is TCP?</span><span class="qa-toggle">▾</span></div><div class="qa-answer"><p>TCP (Transmission Control Protocol) is a <b>connection-oriented, reliable protocol</b> that ensures data is delivered in order and without errors. Used for web browsing, emails.</p><div class="example"><div class="example-label">How it works</div><code>TCP uses 3-way handshake: SYN → SYN-ACK → ACK
+(like calling someone: "Hello?" "Hello!" "Got it, let's talk")</code></div></div></div>
+
+    <div class="qa-card" data-subject="cn"><div class="qa-question"><span class="qa-num">15</span><span class="qa-q-text">What is UDP?</span><span class="qa-toggle">▾</span></div><div class="qa-answer"><p>UDP (User Datagram Protocol) is a <b>connectionless, faster protocol</b> that doesn't guarantee delivery or order. Used for video streaming, gaming, DNS.</p><div class="example"><div class="example-label">Analogy</div><code>UDP = Sending a postcard (fast, but might get lost)
+TCP = Registered mail with delivery confirmation</code></div></div></div>
+
+    <div class="qa-card" data-subject="cn"><div class="qa-question"><span class="qa-num">16</span><span class="qa-q-text">TCP vs UDP?</span><span class="qa-toggle">▾</span></div><div class="qa-answer"><p><b>TCP</b>: reliable, ordered, slower, connection-oriented (HTTP, email, FTP)<br><b>UDP</b>: unreliable, faster, connectionless (video call, gaming, DNS, streaming)</p><div class="example"><div class="example-label">Rule of Thumb</div><code>If losing a packet is NOT okay → TCP
+If speed matters more than accuracy → UDP</code></div></div></div>
+
+    <div class="qa-card" data-subject="cn"><div class="qa-question"><span class="qa-num">17</span><span class="qa-q-text">What is port number?</span><span class="qa-toggle">▾</span></div><div class="qa-answer"><p>A port number is a <b>logical number that identifies a specific application or service</b> on a device. It ranges from 0–65535.</p><div class="example"><div class="example-label">Common Ports</div><code>HTTP=80, HTTPS=443, FTP=21
+SSH=22, DNS=53, SMTP=25</code></div></div></div>
+
+    <div class="qa-card" data-subject="cn"><div class="qa-question"><span class="qa-num">18</span><span class="qa-q-text">What is socket?</span><span class="qa-toggle">▾</span></div><div class="qa-answer"><p>A socket is an <b>endpoint for communication</b> defined by IP address + port number. It enables two-way communication between programs over a network.</p><div class="example"><div class="example-label">Example</div><code>Socket = IP:Port
+192.168.1.5:80 = Your browser talking to a web server</code></div></div></div>
+
+    <div class="qa-card" data-subject="cn"><div class="qa-question"><span class="qa-num">19</span><span class="qa-q-text">What is routing?</span><span class="qa-toggle">▾</span></div><div class="qa-answer"><p>Routing is the process of <b>finding the best path for data packets</b> to travel from source to destination across a network.</p><div class="example"><div class="example-label">Example</div><code>Like Google Maps finding the fastest route for a car.
+Routers choose the best path for data packets.</code></div></div></div>
+
+    <div class="qa-card" data-subject="cn"><div class="qa-question"><span class="qa-num">20</span><span class="qa-q-text">What is switching?</span><span class="qa-toggle">▾</span></div><div class="qa-answer"><p>Switching is the process of <b>forwarding data from one device to another</b> within a network. Types: Circuit switching and Packet switching.</p><div class="example"><div class="example-label">Internet uses</div><code>Packet switching: Data split into packets,
+each takes the best path → reassembled at destination.</code></div></div></div>
+
+    <div class="qa-card" data-subject="cn"><div class="qa-question"><span class="qa-num">21</span><span class="qa-q-text">What is router?</span><span class="qa-toggle">▾</span></div><div class="qa-answer"><p>A router is a <b>networking device that forwards data packets between networks</b>. It works at Network Layer (Layer 3) and uses IP addresses for routing.</p><div class="example"><div class="example-label">Your home router</div><code>Your WiFi router connects your home devices (LAN)
+to the internet (WAN) → routes traffic between them.</code></div></div></div>
+
+    <div class="qa-card" data-subject="cn"><div class="qa-question"><span class="qa-num">22</span><span class="qa-q-text">What is firewall?</span><span class="qa-toggle">▾</span></div><div class="qa-answer"><p>A firewall is a <b>security system that monitors and controls network traffic</b> based on predefined security rules. It blocks unauthorized access.</p><div class="example"><div class="example-label">Analogy</div><code>Like a security guard at a building entrance —
+checks each person (packet), allows or blocks entry.</code></div></div></div>
+
+    <div class="qa-card" data-subject="cn"><div class="qa-question"><span class="qa-num">23</span><span class="qa-q-text">What is bandwidth?</span><span class="qa-toggle">▾</span></div><div class="qa-answer"><p>Bandwidth is the <b>maximum amount of data that can be transmitted over a network</b> in a given time. Measured in Mbps or Gbps.</p><div class="example"><div class="example-label">Analogy</div><code>Bandwidth = Width of a road (more lanes = more cars = more data)</code></div></div></div>
+
+    <div class="qa-card" data-subject="cn"><div class="qa-question"><span class="qa-num">24</span><span class="qa-q-text">What is latency?</span><span class="qa-toggle">▾</span></div><div class="qa-answer"><p>Latency is the <b>time delay for data to travel from source to destination</b>. Lower latency = faster response. Measured in milliseconds (ms).</p><div class="example"><div class="example-label">Example</div><code>Ping to Google = 20ms (low latency = good)
+Gaming: low latency is critical to avoid lag</code></div></div></div>
+
+    <div class="qa-card" data-subject="cn"><div class="qa-question"><span class="qa-num">25</span><span class="qa-q-text">What is congestion?</span><span class="qa-toggle">▾</span></div><div class="qa-answer"><p>Network congestion occurs when <b>too much data is sent and the network cannot handle it</b>, causing delays, packet loss, and reduced performance.</p><div class="example"><div class="example-label">Analogy</div><code>Like traffic jam on a highway —
+too many cars (packets) → slows everyone down.</code></div></div></div>
+
+    <div class="qa-card" data-subject="cn"><div class="qa-question"><span class="qa-num">26</span><span class="qa-q-text">What is packet?</span><span class="qa-toggle">▾</span></div><div class="qa-answer"><p>A packet is a <b>small chunk of data</b> that is sent over a network. Large data is broken into packets, sent independently, and reassembled at the destination.</p><div class="example"><div class="example-label">Example</div><code>Sending a 10MB file → split into 1000 packets of 10KB each
+→ each travels independently → reassembled at receiver</code></div></div></div>
+
+    <div class="qa-card" data-subject="cn"><div class="qa-question"><span class="qa-num">27</span><span class="qa-q-text">What is subnetting?</span><span class="qa-toggle">▾</span></div><div class="qa-answer"><p>Subnetting is the process of <b>dividing a large network into smaller sub-networks</b> (subnets) for better management and security.</p><div class="example"><div class="example-label">Example</div><code>192.168.1.0/24 → can be split into:
+192.168.1.0/25 and 192.168.1.128/25 (two subnets)</code></div></div></div>
+
+    <div class="qa-card" data-subject="cn"><div class="qa-question"><span class="qa-num">28</span><span class="qa-q-text">What is NAT?</span><span class="qa-toggle">▾</span></div><div class="qa-answer"><p>NAT (Network Address Translation) <b>translates private IP addresses to a public IP address</b>, allowing multiple devices on a local network to share one public IP.</p><div class="example"><div class="example-label">Example</div><code>Home network: 5 devices with private IPs
+Router's NAT → appears as 1 public IP to the internet</code></div></div></div>
+
+    <div class="qa-card" data-subject="cn"><div class="qa-question"><span class="qa-num">29</span><span class="qa-q-text">What is ARP?</span><span class="qa-toggle">▾</span></div><div class="qa-answer"><p>ARP (Address Resolution Protocol) <b>maps an IP address to a MAC address</b> within a local network. When you know the IP but need the hardware address.</p><div class="example"><div class="example-label">How it works</div><code>Device broadcasts: "Who has IP 192.168.1.5?"
+That device replies: "I do! My MAC is AA:BB:CC:DD:EE:FF"</code></div></div></div>
+
+    <div class="qa-card" data-subject="cn"><div class="qa-question"><span class="qa-num">30</span><span class="qa-q-text">What is ping?</span><span class="qa-toggle">▾</span></div><div class="qa-answer"><p>Ping is a <b>command/utility to test whether a host is reachable</b> on a network. It sends ICMP Echo Request packets and waits for a reply, measuring latency.</p><div class="example"><div class="example-label">Example</div><code>ping google.com
+Reply from 142.250.x.x: bytes=32 time=15ms TTL=118
+→ Google is reachable, 15ms response time</code></div></div></div>
+
+  </div>
+</div>
+
+<!-- ===================== SE ===================== -->
+<div class="section" id="sec-se" data-subject="se">
+  <div class="section-header">
+    <div class="section-icon" style="background:#e8b83a22">🛠️</div>
+    <div><h2 style="color:var(--se)">Software Engineering</h2><span>30 Viva Questions with Examples</span></div>
+  </div>
+  <div class="qa-list" data-subject="se">
+
+    <div class="qa-card" data-subject="se"><div class="qa-question"><span class="qa-num">1</span><span class="qa-q-text">What is software engineering?</span><span class="qa-toggle">▾</span></div><div class="qa-answer"><p>Software engineering is the <b>systematic application of engineering principles to design, develop, test, and maintain software</b>. It's not just coding — it includes planning, design, and quality assurance.</p><div class="example"><div class="example-label">Analogy</div><code>Building a bridge needs civil engineering plans.
+Building an app needs software engineering plans.</code></div></div></div>
+
+    <div class="qa-card" data-subject="se"><div class="qa-question"><span class="qa-num">2</span><span class="qa-q-text">What is SDLC?</span><span class="qa-toggle">▾</span></div><div class="qa-answer"><p>SDLC (Software Development Life Cycle) is a <b>structured process for planning, creating, testing, and delivering software</b>. It provides a framework of phases to follow.</p><div class="example"><div class="example-label">Example</div><code>Just like building a house: Plan → Design → Build → Test → Move in → Maintain</code></div></div></div>
+
+    <div class="qa-card" data-subject="se"><div class="qa-question"><span class="qa-num">3</span><span class="qa-q-text">Phases of SDLC?</span><span class="qa-toggle">▾</span></div><div class="qa-answer"><p>1. <b>Planning</b> – define project goals<br>2. <b>Requirements</b> – gather what the user needs<br>3. <b>Design</b> – create architecture and UI design<br>4. <b>Implementation</b> – write code<br>5. <b>Testing</b> – find and fix bugs<br>6. <b>Deployment</b> – release to users<br>7. <b>Maintenance</b> – updates and fixes</p><div class="example"><div class="example-label">Memory Trick</div><code>P-R-D-I-T-D-M</code></div></div></div>
+
+    <div class="qa-card" data-subject="se"><div class="qa-question"><span class="qa-num">4</span><span class="qa-q-text">What is waterfall model?</span><span class="qa-toggle">▾</span></div><div class="qa-answer"><p>Waterfall is a <b>linear, sequential SDLC model</b> where each phase must be completed before the next begins. No going back to previous phases.</p><div class="example"><div class="example-label">Flow</div><code>Requirements → Design → Coding → Testing → Deployment → Maintenance
+(Like water flowing down — no going back up)</code></div></div></div>
+
+    <div class="qa-card" data-subject="se"><div class="qa-question"><span class="qa-num">5</span><span class="qa-q-text">What is agile model?</span><span class="qa-toggle">▾</span></div><div class="qa-answer"><p>Agile is an <b>iterative and incremental SDLC approach</b> that delivers software in small, working pieces (sprints) with frequent customer feedback.</p><div class="example"><div class="example-label">Key Idea</div><code>Instead of building everything at once:
+Sprint 1 → Login feature
+Sprint 2 → Dashboard
+Sprint 3 → Payments
+(Deliver, get feedback, improve)</code></div></div></div>
+
+    <div class="qa-card" data-subject="se"><div class="qa-question"><span class="qa-num">6</span><span class="qa-q-text">Waterfall vs Agile?</span><span class="qa-toggle">▾</span></div><div class="qa-answer"><p><b>Waterfall</b>: rigid, no changes once started, good for fixed requirements, long delivery cycle.<br><b>Agile</b>: flexible, welcomes changes, customer involved throughout, delivers in small iterations.</p><div class="example"><div class="example-label">When to use</div><code>Waterfall = Building a bridge (fixed plan, no changes)
+Agile     = Building a startup app (requirements change often)</code></div></div></div>
+
+    <div class="qa-card" data-subject="se"><div class="qa-question"><span class="qa-num">7</span><span class="qa-q-text">What is Scrum?</span><span class="qa-toggle">▾</span></div><div class="qa-answer"><p>Scrum is a <b>popular Agile framework</b> with defined roles (Product Owner, Scrum Master, Team), ceremonies (daily standup, sprint review), and artifacts (backlog, sprint).</p><div class="example"><div class="example-label">Roles</div><code>Product Owner → decides what to build
+Scrum Master  → removes obstacles for team
+Dev Team      → builds the product</code></div></div></div>
+
+    <div class="qa-card" data-subject="se"><div class="qa-question"><span class="qa-num">8</span><span class="qa-q-text">What is sprint?</span><span class="qa-toggle">▾</span></div><div class="qa-answer"><p>A sprint is a <b>fixed time period (usually 1–4 weeks)</b> in Scrum during which a specific set of features are developed, tested, and delivered.</p><div class="example"><div class="example-label">Example</div><code>Sprint 1 (2 weeks): Build user login and registration
+Sprint 2 (2 weeks): Build product listing page</code></div></div></div>
+
+    <div class="qa-card" data-subject="se"><div class="qa-question"><span class="qa-num">9</span><span class="qa-q-text">What is requirement gathering?</span><span class="qa-toggle">▾</span></div><div class="qa-answer"><p>Requirement gathering is the process of <b>collecting and understanding what the client wants from the software</b> through interviews, surveys, and observation.</p><div class="example"><div class="example-label">Example</div><code>Client: "I want an app where customers can order food online."
+Team: documents all features → requirement gathering done.</code></div></div></div>
+
+    <div class="qa-card" data-subject="se"><div class="qa-question"><span class="qa-num">10</span><span class="qa-q-text">What is feasibility study?</span><span class="qa-toggle">▾</span></div><div class="qa-answer"><p>A feasibility study checks whether a proposed project is <b>technically, financially, and operationally possible</b> before starting development.</p><div class="example"><div class="example-label">Types</div><code>Technical feasibility: Can we build it with current tech?
+Financial feasibility: Can we afford to build it?
+Operational feasibility: Will users actually use it?</code></div></div></div>
+
+    <div class="qa-card" data-subject="se"><div class="qa-question"><span class="qa-num">11</span><span class="qa-q-text">Types of requirements?</span><span class="qa-toggle">▾</span></div><div class="qa-answer"><p><b>Functional Requirements</b> – what the system should do (features, functions)<br><b>Non-Functional Requirements</b> – how the system should perform (speed, security, scalability)</p><div class="example"><div class="example-label">Example</div><code>Functional: "User can login with email and password"
+Non-Functional: "Login should complete within 2 seconds"</code></div></div></div>
+
+    <div class="qa-card" data-subject="se"><div class="qa-question"><span class="qa-num">12</span><span class="qa-q-text">What is SRS?</span><span class="qa-toggle">▾</span></div><div class="qa-answer"><p>SRS (Software Requirements Specification) is a <b>document that describes all requirements of the software</b>: what it will do, how it will perform, and constraints.</p><div class="example"><div class="example-label">Analogy</div><code>SRS = Legal contract between client and developer.
+"Here is exactly what we agreed to build."</code></div></div></div>
+
+    <div class="qa-card" data-subject="se"><div class="qa-question"><span class="qa-num">13</span><span class="qa-q-text">What is UML?</span><span class="qa-toggle">▾</span></div><div class="qa-answer"><p>UML (Unified Modeling Language) is a <b>standard visual language</b> used to design, document, and visualize software systems using diagrams.</p><div class="example"><div class="example-label">Example</div><code>Architects use blueprints; software engineers use UML diagrams.
+Shows structure and behavior of a system visually.</code></div></div></div>
+
+    <div class="qa-card" data-subject="se"><div class="qa-question"><span class="qa-num">14</span><span class="qa-q-text">Types of UML diagrams?</span><span class="qa-toggle">▾</span></div><div class="qa-answer"><p><b>Structural</b>: Class, Object, Component, Deployment<br><b>Behavioral</b>: Use Case, Sequence, Activity, State</p><div class="example"><div class="example-label">Most Common in Exams</div><code>Use Case Diagram → shows user interactions
+Class Diagram    → shows classes and relationships
+Sequence Diagram → shows message flow over time</code></div></div></div>
+
+    <div class="qa-card" data-subject="se"><div class="qa-question"><span class="qa-num">15</span><span class="qa-q-text">What is use case diagram?</span><span class="qa-toggle">▾</span></div><div class="qa-answer"><p>A use case diagram shows <b>how different users (actors) interact with the system</b>. It represents the functional requirements visually.</p><div class="example"><div class="example-label">Example</div><code>Actors: Customer, Admin
+Use Cases: Login, Place Order, View Products, Manage Inventory</code></div></div></div>
+
+    <div class="qa-card" data-subject="se"><div class="qa-question"><span class="qa-num">16</span><span class="qa-q-text">What is class diagram?</span><span class="qa-toggle">▾</span></div><div class="qa-answer"><p>A class diagram shows the <b>classes in a system, their attributes, methods, and relationships</b> (inheritance, association, dependency).</p><div class="example"><div class="example-label">Example</div><code>Class: Student
+Attributes: name, rollNo
+Methods: study(), getMarks()
+Relationship: Student --enrolls--> Course</code></div></div></div>
+
+    <div class="qa-card" data-subject="se"><div class="qa-question"><span class="qa-num">17</span><span class="qa-q-text">What is testing?</span><span class="qa-toggle">▾</span></div><div class="qa-answer"><p>Software testing is the process of <b>evaluating software to find bugs, ensure it meets requirements</b>, and confirm it works as expected before release.</p><div class="example"><div class="example-label">Goal</div><code>Find bugs BEFORE users do.
+Testing = Quality check before shipping the product.</code></div></div></div>
+
+    <div class="qa-card" data-subject="se"><div class="qa-question"><span class="qa-num">18</span><span class="qa-q-text">Types of testing?</span><span class="qa-toggle">▾</span></div><div class="qa-answer"><p>Unit, Integration, System, Acceptance, Regression, Performance, Security, Usability, Black Box, White Box, Smoke, Sanity testing.</p><div class="example"><div class="example-label">Key Types</div><code>Unit → test individual functions
+Integration → test combined modules
+System → test entire system
+Regression → re-test after changes</code></div></div></div>
+
+    <div class="qa-card" data-subject="se"><div class="qa-question"><span class="qa-num">19</span><span class="qa-q-text">What is unit testing?</span><span class="qa-toggle">▾</span></div><div class="qa-answer"><p>Unit testing tests <b>individual functions or components</b> of a program in isolation to verify they work correctly. Usually done by developers.</p><div class="example"><div class="example-label">Example</div><code>// Test: does add(2,3) return 5?
+assertEquals(5, calculator.add(2, 3)); ← Unit test</code></div></div></div>
+
+    <div class="qa-card" data-subject="se"><div class="qa-question"><span class="qa-num">20</span><span class="qa-q-text">What is integration testing?</span><span class="qa-toggle">▾</span></div><div class="qa-answer"><p>Integration testing checks whether <b>different modules/components work correctly together</b> when combined.</p><div class="example"><div class="example-label">Example</div><code>Login module + Database module → Do they work together?
+Payment module + Order module → Are orders placed after payment?</code></div></div></div>
+
+    <div class="qa-card" data-subject="se"><div class="qa-question"><span class="qa-num">21</span><span class="qa-q-text">What is system testing?</span><span class="qa-toggle">▾</span></div><div class="qa-answer"><p>System testing tests the <b>complete, integrated system against requirements</b>. It checks the entire application end-to-end as a whole.</p><div class="example"><div class="example-label">Example</div><code>Testing the entire food ordering app from login →
+menu → add to cart → payment → order confirmation</code></div></div></div>
+
+    <div class="qa-card" data-subject="se"><div class="qa-question"><span class="qa-num">22</span><span class="qa-q-text">What is regression testing?</span><span class="qa-toggle">▾</span></div><div class="qa-answer"><p>Regression testing ensures that <b>new code changes did not break existing functionality</b>. Run after every code change or bug fix.</p><div class="example"><div class="example-label">Example</div><code>You fixed a payment bug → 
+Regression test: make sure login, cart, profile still work fine.</code></div></div></div>
+
+    <div class="qa-card" data-subject="se"><div class="qa-question"><span class="qa-num">23</span><span class="qa-q-text">What is black box testing?</span><span class="qa-toggle">▾</span></div><div class="qa-answer"><p>Black box testing tests software <b>without knowing the internal code</b>. Tester checks inputs and expected outputs only. Focus is on behavior, not implementation.</p><div class="example"><div class="example-label">Example</div><code>Login form: Enter email/password → check if you're logged in.
+(Tester doesn't see the code behind it)</code></div></div></div>
+
+    <div class="qa-card" data-subject="se"><div class="qa-question"><span class="qa-num">24</span><span class="qa-q-text">What is white box testing?</span><span class="qa-toggle">▾</span></div><div class="qa-answer"><p>White box testing tests software <b>with full knowledge of internal code</b>. Tester checks code paths, conditions, loops. Also called glass box or structural testing.</p><div class="example"><div class="example-label">Example</div><code>Tester reads the login code → tests every if-else branch,
+every loop iteration → ensures all paths are covered.</code></div></div></div>
+
+    <div class="qa-card" data-subject="se"><div class="qa-question"><span class="qa-num">25</span><span class="qa-q-text">What is debugging?</span><span class="qa-toggle">▾</span></div><div class="qa-answer"><p>Debugging is the process of <b>finding and fixing bugs (errors) in code</b>. It involves identifying what's wrong, understanding why, and correcting it.</p><div class="example"><div class="example-label">Steps</div><code>1. Identify the bug (error message/wrong output)
+2. Reproduce it
+3. Find the root cause
+4. Fix the code
+5. Test again</code></div></div></div>
+
+    <div class="qa-card" data-subject="se"><div class="qa-question"><span class="qa-num">26</span><span class="qa-q-text">What is version control?</span><span class="qa-toggle">▾</span></div><div class="qa-answer"><p>Version control is a system that <b>tracks changes to files over time</b>, allowing you to revert to previous versions, collaborate, and manage code history.</p><div class="example"><div class="example-label">Example</div><code>You accidentally deleted important code →
+Version control lets you go back to yesterday's version.</code></div></div></div>
+
+    <div class="qa-card" data-subject="se"><div class="qa-question"><span class="qa-num">27</span><span class="qa-q-text">What is Git?</span><span class="qa-toggle">▾</span></div><div class="qa-answer"><p>Git is the most popular <b>distributed version control system</b> that tracks code changes, supports branching, and allows collaboration among developers.</p><div class="example"><div class="example-label">Basic Commands</div><code>git init       → start tracking
+git add .      → stage changes
+git commit -m  → save snapshot
+git push       → upload to GitHub
+git pull       → get latest code</code></div></div></div>
+
+    <div class="qa-card" data-subject="se"><div class="qa-question"><span class="qa-num">28</span><span class="qa-q-text">What is risk management?</span><span class="qa-toggle">▾</span></div><div class="qa-answer"><p>Risk management in software involves <b>identifying, analyzing, and planning responses to potential problems</b> that could affect a project.</p><div class="example"><div class="example-label">Example</div><code>Risk: "Key developer might leave the project"
+Mitigation: Document all code, cross-train team members.</code></div></div></div>
+
+    <div class="qa-card" data-subject="se"><div class="qa-question"><span class="qa-num">29</span><span class="qa-q-text">What is software maintenance?</span><span class="qa-toggle">▾</span></div><div class="qa-answer"><p>Software maintenance involves <b>modifying software after delivery</b> to fix bugs, improve performance, or adapt to new requirements. Types: Corrective, Adaptive, Perfective, Preventive.</p><div class="example"><div class="example-label">Types</div><code>Corrective  → fix bugs
+Adaptive    → update for new OS/hardware
+Perfective  → add new features
+Preventive  → refactor to prevent future bugs</code></div></div></div>
+
+    <div class="qa-card" data-subject="se"><div class="qa-question"><span class="qa-num">30</span><span class="qa-q-text">What is software quality?</span><span class="qa-toggle">▾</span></div><div class="qa-answer"><p>Software quality refers to how well the software <b>meets requirements, performs reliably, and satisfies users</b>. Measured by attributes like correctness, reliability, usability, efficiency, and maintainability.</p><div class="example"><div class="example-label">ISO 9126 Attributes</div><code>Functionality, Reliability, Usability,
+Efficiency, Maintainability, Portability</code></div></div></div>
+
+  </div>
+</div>
+
+</main>
+
+<footer>Made with ❤️ for CS students · 150 Questions · 5 Subjects</footer>
+
+<script>
+  // Tab switching
+  const tabs = document.querySelectorAll('.tab-btn');
+  const sections = document.querySelectorAll('.section');
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      tabs.forEach(t => t.classList.remove('active'));
+      sections.forEach(s => s.classList.remove('active'));
+      tab.classList.add('active');
+      document.getElementById('sec-' + tab.dataset.subject).classList.add('active');
+      document.getElementById('searchBox').value = '';
+      document.querySelectorAll('.qa-card').forEach(c => c.classList.remove('hidden'));
+    });
+  });
+
+  // Accordion
+  document.querySelectorAll('.qa-question').forEach(q => {
+    q.addEventListener('click', () => {
+      const card = q.parentElement;
+      const wasOpen = card.classList.contains('open');
+      // optional: close others
+      // document.querySelectorAll('.qa-card.open').forEach(c => c.classList.remove('open'));
+      card.classList.toggle('open', !wasOpen);
+    });
+  });
+
+  // Search
+  document.getElementById('searchBox').addEventListener('input', function() {
+    const term = this.value.toLowerCase();
+    const activeSection = document.querySelector('.section.active');
+    activeSection.querySelectorAll('.qa-card').forEach(card => {
+      const text = card.textContent.toLowerCase();
+      card.classList.toggle('hidden', term.length > 0 && !text.includes(term));
+    });
+  });
+</script>
+</body>
+</html>
